@@ -128,3 +128,19 @@ Run `mvn -B checkstyle:check` from the repository root to analyze the project. V
 Run `mvn -B verify` to compile, execute JUnit tests, package the application, and run Checkstyle.
 
 Our initial analysis found 15 violations: 14 missing-brace violations and one wildcard import. All were corrected, and the final scan reported zero violations.
+
+## Automatic pre-commit static analysis
+
+The version-controlled hook is in [.githooks/pre-commit](.githooks/pre-commit).
+
+After cloning the repository, activate it with:
+
+    git config --local core.hooksPath .githooks
+
+The hook requires JDK 17+ and Maven 3.9+.
+Before each commit, Git automatically executes Maven Checkstyle.
+If a violation is detected, the hook exits unsuccessfully and blocks the commit.
+
+Verification: a temporary Java file containing a tab character triggered
+the FileTabCharacter rule and Git rejected the commit with exit code 1.
+After removing the violation, a valid commit can proceed.

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+echo "Running Checkstyle before commit..."
+mvn -B checkstyle:check
