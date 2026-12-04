@@ -165,3 +165,23 @@ Logging levels correspond to real game events:
 
 Logs go to standard error, keeping diagnostics separate from game output.
 All five levels were verified by running the executable JAR with TRACE enabled.
+
+## Unit testing
+
+Terminal Quest uses JUnit Jupiter to test game behavior.
+The tests are in src/test/java/fr/emse/terminalquest/.
+
+Run all tests with:
+
+    mvn -B clean test
+
+Run the complete build and quality checks with:
+
+    mvn -B clean verify
+
+GameEngineTest covers exploration, basic combat restrictions, healing,
+save/load recovery, and malformed save files.
+GameRulesTest adds deterministic tests for enemy rewards, dragon victory,
+player defeat, healing restrictions, and resetting game progress.
+
+All 10 tests pass, with zero Checkstyle violations.
