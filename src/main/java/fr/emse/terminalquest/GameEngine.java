@@ -44,15 +44,25 @@ public final class GameEngine {
         if (state.getMonster() != null) {
             info += "\nEnemy: " + state.getMonster().getName() + " (HP " + state.getMonster().getHealth() + ")";
         }
-        if (state.isWon()) info += "\nVICTORY!";
-        if (state.isDead()) info += "\nYou have fallen. Type 'new' to restart.";
+        if (state.isWon()) {
+            info += "\nVICTORY!";
+        }
+        if (state.isDead()) {
+            info += "\nYou have fallen. Type 'new' to restart.";
+        }
         return info;
     }
 
     private String explore() {
-        if (state.isWon()) return "You already won. Type 'new' to play again.";
-        if (state.isDead()) return "You have fallen. Type 'new' to restart.";
-        if (state.getMonster() != null) return "Defeat the current enemy before exploring again.";
+        if (state.isWon()) {
+            return "You already won. Type 'new' to play again.";
+        }
+        if (state.isDead()) {
+            return "You have fallen. Type 'new' to restart.";
+        }
+        if (state.getMonster() != null) {
+            return "Defeat the current enemy before exploring again.";
+        }
         Monster monster = EncounterFactory.create(state.getRoomsCleared(), random);
         state.setMonster(monster);
         return "You encounter " + monster.getName() + " (HP " + monster.getHealth()
@@ -60,9 +70,13 @@ public final class GameEngine {
     }
 
     private String attack() {
-        if (state.isDead() || state.isWon()) return "Start a new game with 'new'.";
+        if (state.isDead() || state.isWon()) {
+            return "Start a new game with 'new'.";
+        }
         Monster enemy = state.getMonster();
-        if (enemy == null) return "No enemy here. Type 'explore' first.";
+        if (enemy == null) {
+            return "No enemy here. Type 'explore' first.";
+        }
 
         int damage = 8 + random.nextInt(7);
         enemy.setHealth(enemy.getHealth() - damage);
@@ -88,14 +102,22 @@ public final class GameEngine {
     }
 
     private String heal() {
-        if (state.isDead() || state.isWon()) return "Start a new game with 'new'.";
-        if (state.getPotions() <= 0) return "No potions left.";
-        if (state.getHealth() >= 50) return "Your health is already full.";
+        if (state.isDead() || state.isWon()) {
+            return "Start a new game with 'new'.";
+        }
+        if (state.getPotions() <= 0) {
+            return "No potions left.";
+        }
+        if (state.getHealth() >= 50) {
+            return "Your health is already full.";
+        }
         state.setPotions(state.getPotions() - 1);
         int recovered = Math.min(20, 50 - state.getHealth());
         state.setHealth(state.getHealth() + recovered);
         String result = "You recover " + recovered + " HP.";
-        if (state.getMonster() != null) result += "\n" + counterattack(state.getMonster());
+        if (state.getMonster() != null) {
+            result += "\n" + counterattack(state.getMonster());
+        }
         return result;
     }
 
@@ -103,7 +125,9 @@ public final class GameEngine {
         int damage = enemy.getAttackPower() + random.nextInt(4);
         state.setHealth(Math.max(0, state.getHealth() - damage));
         String result = enemy.getName() + " strikes back for " + damage + " damage.";
-        if (state.isDead()) result += "\nGAME OVER. Type 'new' to try again.";
+        if (state.isDead()) {
+            result += "\nGAME OVER. Type 'new' to try again.";
+        }
         return result;
     }
 

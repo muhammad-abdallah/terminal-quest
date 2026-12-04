@@ -20,11 +20,15 @@ public final class Main {
         try (Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8)) {
             while (true) {
                 System.out.print("\n> ");
-                if (!scanner.hasNextLine()) break;
+                if (!scanner.hasNextLine()) {
+                    break;
+                }
                 String command = scanner.nextLine();
                 System.out.println(game.execute(command));
                 if (command.trim().equalsIgnoreCase("quit")
-                        || command.trim().equalsIgnoreCase("exit")) break;
+                        || command.trim().equalsIgnoreCase("exit")) {
+                    break;
+                }
             }
         }
     }

@@ -113,4 +113,18 @@ java -jar target/terminal-quest-1.0.0.jar
 
 ## Future TFSD 5 improvements
 
-Extend the JUnit suite with battle simulations and coverage reporting; add Checkstyle or Spotless for automated code quality, Javadoc generation, and a more complete canonical README.
+Extend the JUnit suite with battle simulations and coverage reporting; Javadoc generation, and a more complete canonical README.
+
+## Static code analysis
+
+Terminal Quest uses Apache Maven Checkstyle Plugin 3.6.0 to analyze application and test Java code.
+
+Configuration: [config/checkstyle.xml](config/checkstyle.xml).
+
+Requirements: JDK 17+ and Maven 3.9+. Maven downloads the configured plugin automatically, so no separate installation is required.
+
+Run `mvn -B checkstyle:check` from the repository root to analyze the project. Violations cause the command to fail and identify the affected file, line, and rule.
+
+Run `mvn -B verify` to compile, execute JUnit tests, package the application, and run Checkstyle.
+
+Our initial analysis found 15 violations: 14 missing-brace violations and one wildcard import. All were corrected, and the final scan reported zero violations.
