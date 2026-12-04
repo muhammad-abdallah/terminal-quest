@@ -217,3 +217,22 @@ Terminal Quest is distributed under the **MIT License**.
 See [LICENSE](LICENSE) for the complete terms.
 
 Copyright (c) 2026 Muhammad Abdallah.
+
+## API reference documentation
+
+Terminal Quest uses Javadoc to document its Java API.
+The source code includes documentation for gameplay, encounters,
+and persistence, including parameters, return values, and exceptions.
+
+Generate the HTML reference with:
+
+    mvn -B javadoc:javadoc
+
+The generated documentation is available at:
+
+    target/reports/apidocs/index.html
+
+Open this file in a browser to explore the API documentation.
+
+The Maven Javadoc Plugin is configured in pom.xml.
+Javadoc is generated locally and does not need to be committed.

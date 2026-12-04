@@ -13,6 +13,12 @@ public final class GameEngine {
     private final SaveRepository saves;
     private GameState state = new GameState();
 
+    /**
+     * Creates a game engine with configurable randomness and persistence.
+     *
+     * @param random source of randomness for combat and encounters
+     * @param saves repository for saving and loading adventures
+     */
     public GameEngine(Random random, SaveRepository saves) {
         this.random = random;
         this.saves = saves;
@@ -20,6 +26,12 @@ public final class GameEngine {
 
     public GameState getState() { return state; }
 
+    /**
+     * Executes a player command and produces the corresponding game message.
+     *
+     * @param input command text; null is treated as an unknown command
+     * @return a message describing the outcome of the command
+     */
     public String execute(String input) {
         String command = input == null ? "" : input.trim().toLowerCase(Locale.ROOT);
         return switch (command) {
@@ -42,6 +54,11 @@ public final class GameEngine {
         return "Unknown command. Type 'help' to see available commands.";
     }
 
+    /**
+     * Describes all commands accepted by the game.
+     *
+     * @return the available commands
+     */
     public static String help() {
         return "Commands: explore, attack, heal, status, save, load, new, version, help, quit";
     }

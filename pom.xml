@@ -80,6 +80,12 @@
             </resource>
         </resources>
         <plugins>
+            <!-- Generate HTML API reference documentation. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.12.0</version>
+            </plugin>
             <!-- Static analysis of application and test Java code. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

@@ -12,6 +12,11 @@ public final class SaveRepository {
     private final Path file;
     private final ObjectMapper mapper = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
 
+    /**
+     * Creates a repository backed by the given JSON file.
+     *
+     * @param file destination for saved game data
+     */
     public SaveRepository(Path file) {
         this.file = file;
     }
@@ -24,6 +29,12 @@ public final class SaveRepository {
         return new SaveRepository(path);
     }
 
+    /**
+     * Writes game state as JSON, creating missing parent directories.
+     *
+     * @param state adventure state to persist
+     * @throws IOException if the save file cannot be written
+     */
     public void save(GameState state) throws IOException {
         Path parent = file.toAbsolutePath().getParent();
         if (parent != null) {
@@ -32,6 +43,13 @@ public final class SaveRepository {
         mapper.writeValue(file.toFile(), state);
     }
 
+    /**
+     * Loads and validates a previously saved adventure.
+     *
+     * @return the validated game state
+     * @throws IOException if the file is absent, invalid, oversized,
+     *         or cannot be read
+     */
     public GameState load() throws IOException {
         if (!Files.isRegularFile(file)) {
             throw new IOException("No saved game found at " + file);
