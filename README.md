@@ -1,192 +1,219 @@
-# Terminal Quest — Java CLI Dungeon Game
+# Terminal Quest
 
-A small **turn-based dungeon adventure** playable entirely in the terminal. Built as a TFSD Course 4 demonstration of **Apache Maven** for dependency management, compilation, project versioning, testing, and packaging.
+**Terminal Quest** is a turn-based dungeon adventure played entirely in the terminal, written in Java 17 and built with Apache Maven.
 
-## Gameplay
+Explore dangerous rooms, fight monsters, collect gold, manage healing potions, and defeat the Ancient Dragon to win.
 
-Clear four rooms and defeat the Ancient Dragon in the fifth room. Monsters fight back, so manage your potions. You can save and restore progress.
+The project demonstrates practical Java development with automated builds, testing, static analysis, structured logging, and continuous integration.
 
-| Command | Purpose |
-| --- | --- |
-| `help` | List commands |
-| `explore` | Enter the next room and encounter an enemy |
-| `attack` | Attack the current enemy |
-| `heal` | Consume a potion and regain up to 20 HP |
-| `status` | Show health, inventory, progress, and opponent |
-| `save` / `load` | Save or restore a JSON game file |
-| `new` | Start a new adventure |
-| `version` | Print the version managed by Maven |
-| `quit` | Exit (save first if you want to keep progress) |
+## Features
+
+- Turn-based combat with randomly generated encounters.
+- Five-room progression ending in a boss battle.
+- Health, healing potions, gold rewards, and victory conditions.
+- Save and load progress using JSON.
+- Informative diagnostic logging.
+- Automated JUnit tests, Checkstyle and Git pre-commit checks.
+- Executable JAR packaging with Maven.
 
 ## Requirements
 
-- **Java JDK 17 or later** (JDK 25 is compatible through Maven's Java 17 release setting).
-- **Apache Maven 3.9+**.
-- Internet access for the first Maven build to download dependencies from Maven Central.
+- Java Development Kit (JDK) 17 or newer.
+- Apache Maven 3.9 or newer.
+- Git for cloning and contributing.
+- Internet access for the initial dependency download.
 
-No separate dependency installation is needed: Maven resolves all declared libraries.
+Maven automatically resolves external dependencies from Maven Central.
 
-## Build, test, and run
+## Quick start
 
-From the repository root:
+Clone the repository:
 
-```bash
-mvn clean package
-java -jar target/terminal-quest-1.0.0.jar
-```
+    git clone https://github.com/muhammad-abdallah/terminal-quest.git
+    cd terminal-quest
 
-The single `mvn clean package` command downloads dependencies, compiles Java, runs the JUnit tests, and packages the application and its runtime dependencies into an executable JAR.
+Build and verify the project:
 
-Test only:
+    mvn -B clean verify
 
-```bash
-mvn test
-```
+Launch the game:
 
-Optional end-to-end smoke test:
+    java -jar target/terminal-quest-1.0.0.jar
 
-```bash
-bash scripts/smoke-test.sh
-```
+Display the application version:
 
-View the version embedded from `pom.xml`:
+    java -jar target/terminal-quest-1.0.0.jar --version
 
-```bash
-java -jar target/terminal-quest-1.0.0.jar --version
-```
+The packaged JAR contains the application's required runtime libraries.
 
-The default save path is `~/.terminal-quest/save.json`. For an alternative location:
+## Gameplay
 
-```bash
-TERMINAL_QUEST_SAVE=./save.json java -jar target/terminal-quest-1.0.0.jar
-```
+To win, clear four regular rooms and defeat the Ancient Dragon in the fifth room.
 
-## Maven build automation — TFSD 4 requirements
+| Command | Description |
+| --- | --- |
+| `help` or `?` | Display available commands |
+| `explore` | Enter a new room and encounter an enemy |
+| `attack` | Attack the current enemy |
+| `heal` | Use a potion to recover up to 20 HP |
+| `status` | Display health, potions, gold, rooms, and enemy |
+| `save` | Save the current adventure |
+| `load` | Restore a previously saved adventure |
+| `new` | Start a new adventure |
+| `version` | Display the current application version |
+| `quit` or `exit` | Exit the application |
 
-| Requirement | Implemented by | Verification |
-| --- | --- | --- |
-| Dependency management | `pom.xml` declares Jackson Databind 2.22.4 and JUnit Jupiter 5.12.2 | `mvn dependency:tree` |
-| Compilation | Maven Compiler Plugin, Java 17 `release` | `mvn clean compile` |
-| Version management | `<version>1.0.0</version>` in `pom.xml`, filtered into `game.properties` | `java -jar target/terminal-quest-1.0.0.jar --version` |
-| Packaging | Maven Shade Plugin creates an executable, self-contained JAR | `mvn package` and `java -jar ...` |
-| Reproducible build commands | Pinned versions for application dependencies and explicitly configured Maven plugins | `mvn clean package` from a fresh clone |
-| Testing | Maven Surefire and JUnit tests for game rules and JSON persistence | `mvn test` |
+A defeated enemy awards gold. Clearing certain rooms also rewards a healing potion.
 
-### External libraries
+Remember to save before quitting if you want to preserve your progress.
 
-- **Jackson Databind**: actually used in `SaveRepository.java` for serializing and deserializing the game's `GameState` and `Monster` to/from JSON. Maven also pulls Jackson's required transitive dependencies.
-- **JUnit Jupiter** (test scope): used in `GameEngineTest.java` to verify gameplay and persistence.
+## Saving and configuration
 
-### Source structure
+The default save location is:
 
-```text
-pom.xml
-src/main/java/fr/emse/terminalquest/
-    Main.java            Terminal input/output
-    GameEngine.java      Game commands and rules
-    GameState.java       Player state
-    Monster.java         Enemy model
-    EncounterFactory.java  Enemy generation and boss logic
-    SaveRepository.java  JSON saving/loading via Jackson
-    VersionInfo.java     Version from Maven-filtered resources
-src/main/resources/game.properties
-src/test/java/fr/emse/terminalquest/GameEngineTest.java
-scripts/smoke-test.sh
-```
+    ~/.terminal-quest/save.json
 
-### Version changes
+Override it using the `TERMINAL_QUEST_SAVE` environment variable:
 
-Update `<version>` in `pom.xml` when releasing a new version. Maven uses that version in the JAR filename and filtered `game.properties` file. For example, change it to `1.1.0`, rebuild, then run `java -jar target/terminal-quest-1.1.0.jar --version`.
+    TERMINAL_QUEST_SAVE=./save.json java -jar target/terminal-quest-1.0.0.jar
 
-### Reproducing the build
+Save files use JSON serialization through Jackson Databind. The application validates loaded game data and rejects malformed or invalid saves.
 
-On any machine with JDK 17+ and Maven 3.9+:
+## Building and testing
 
-```bash
-git clone https://github.com/muhammad-abdallah/terminal-quest.git
-cd terminal-quest
-mvn clean package
-java -jar target/terminal-quest-1.0.0.jar
-```
+The Maven project configuration is in [pom.xml](pom.xml).
 
+Main dependencies:
 
+- **Jackson Databind:** JSON serialization and deserialization.
+- **SLF4J and Logback:** Application logging.
+- **JUnit Jupiter:** Unit testing.
 
-## Future TFSD 5 improvements
+Compile and package:
 
-Extend the JUnit suite with battle simulations and coverage reporting; Javadoc generation, and a more complete canonical README.
+    mvn -B clean package
+
+Run the unit tests:
+
+    mvn -B clean test
+
+Run the full build, including Checkstyle:
+
+    mvn -B clean verify
+
+Run the integration smoke test:
+
+    bash scripts/smoke-test.sh
+
+The project contains ten deterministic JUnit tests in:
+
+- [GameEngineTest.java](src/test/java/fr/emse/terminalquest/GameEngineTest.java)
+- [GameRulesTest.java](src/test/java/fr/emse/terminalquest/GameRulesTest.java)
+
+These cover exploration, combat restrictions, enemy rewards, boss victory, defeat, healing limits, progress resets, JSON persistence, and invalid save handling.
+
+The GitHub Actions workflow is defined in [.github/workflows/build.yml](.github/workflows/build.yml).
 
 ## Static code analysis
 
-Terminal Quest uses Apache Maven Checkstyle Plugin 3.6.0 to analyze application and test Java code.
+Terminal Quest uses Apache Maven Checkstyle Plugin 3.6.0.
 
 Configuration: [config/checkstyle.xml](config/checkstyle.xml).
 
-Requirements: JDK 17+ and Maven 3.9+. Maven downloads the configured plugin automatically, so no separate installation is required.
+Run the analysis with:
 
-Run `mvn -B checkstyle:check` from the repository root to analyze the project. Violations cause the command to fail and identify the affected file, line, and rule.
+    mvn -B checkstyle:check
 
-Run `mvn -B verify` to compile, execute JUnit tests, package the application, and run Checkstyle.
+No separate installation is required; Maven downloads the plugin.
 
-Our initial analysis found 15 violations: 14 missing-brace violations and one wildcard import. All were corrected, and the final scan reported zero violations.
+The rules check import hygiene, mandatory braces, empty statements, empty catch blocks, equals/hashCode consistency, tabs, and line length.
 
-## Automatic pre-commit static analysis
+Violations cause the analysis to fail, identifying the affected file and rule.
 
-The version-controlled hook is in [.githooks/pre-commit](.githooks/pre-commit).
+The initial analysis identified 15 violations, which were corrected. The verified build reports zero Checkstyle violations.
 
-After cloning the repository, activate it with:
+### Automatic pre-commit checks
+
+A version-controlled Git hook runs Checkstyle before each commit.
+
+Hook: [.githooks/pre-commit](.githooks/pre-commit).
+
+Activate it once after cloning:
 
     git config --local core.hooksPath .githooks
 
 The hook requires JDK 17+ and Maven 3.9+.
-Before each commit, Git automatically executes Maven Checkstyle.
-If a violation is detected, the hook exits unsuccessfully and blocks the commit.
 
-Verification: a temporary Java file containing a tab character triggered
-the FileTabCharacter rule and Git rejected the commit with exit code 1.
-After removing the violation, a valid commit can proceed.
+A test with an intentional tab-character violation confirmed that the hook rejects invalid commits. Valid commits pass after Checkstyle succeeds.
 
 ## Application logging
 
-Terminal Quest uses SLF4J with Logback for structured diagnostic logging.
-The logging configuration is in src/main/resources/logback.xml.
-The implementation is in GameEngine.java.
+Terminal Quest uses SLF4J and Logback.
 
-The default logging level is INFO. To enable detailed logging, run:
+Configuration: [src/main/resources/logback.xml](src/main/resources/logback.xml).
+
+The main logging implementation is in [GameEngine.java](src/main/java/fr/emse/terminalquest/GameEngine.java).
+
+| Level | Example |
+| --- | --- |
+| TRACE | Combat damage and remaining enemy health |
+| DEBUG | Generated encounters and enemy details |
+| INFO | New adventures, victories, successful saves and loads |
+| WARN | Unknown commands |
+| ERROR | Save and load failures, including exceptions |
+
+The default logging level is INFO.
+
+Enable detailed logging with:
 
     TQ_LOG_LEVEL=TRACE java -jar target/terminal-quest-1.0.0.jar
 
-Logging levels correspond to real game events:
+Logs are written to standard error, keeping them separate from normal game output.
 
-- TRACE: combat damage calculations and enemy health changes.
-- DEBUG: generated enemies and encounter details.
-- INFO: starting a game, winning, and successful save/load operations.
-- WARN: unknown commands entered by the player.
-- ERROR: failed save/load operations, including their exceptions.
+## Project structure
 
-Logs go to standard error, keeping diagnostics separate from game output.
-All five levels were verified by running the executable JAR with TRACE enabled.
+    pom.xml
+    LICENSE
+    README.md
+    CONTRIBUTING.md
+    config/checkstyle.xml
+    .githooks/pre-commit
+    .github/workflows/build.yml
+    scripts/smoke-test.sh
+    src/main/java/fr/emse/terminalquest/
+        Main.java
+        GameEngine.java
+        GameState.java
+        Monster.java
+        EncounterFactory.java
+        SaveRepository.java
+        VersionInfo.java
+    src/main/resources/
+        game.properties
+        logback.xml
+    src/test/java/fr/emse/terminalquest/
+        GameEngineTest.java
+        GameRulesTest.java
 
-## Unit testing
+The application separates terminal input/output, game logic, domain models, and JSON persistence so that the rules can be tested independently.
 
-Terminal Quest uses JUnit Jupiter to test game behavior.
-The tests are in src/test/java/fr/emse/terminalquest/.
+The Maven project version is embedded in the application through the filtered `game.properties` resource.
 
-Run all tests with:
+## Contributing
 
-    mvn -B clean test
+Contributions and bug reports are welcome.
 
-Run the complete build and quality checks with:
+Before submitting changes:
 
-    mvn -B clean verify
-
-GameEngineTest covers exploration, basic combat restrictions, healing,
-save/load recovery, and malformed save files.
-GameRulesTest adds deterministic tests for enemy rewards, dragon victory,
-player defeat, healing restrictions, and resetting game progress.
-
-All 10 tests pass, with zero Checkstyle violations.
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md).
+2. Activate the Git pre-commit hook.
+3. Run `mvn -B clean verify`.
+4. Write descriptive commit messages.
 
 ## License
 
-Terminal Quest is licensed under the MIT License.
-See the [LICENSE](LICENSE) file for the full terms.
+Terminal Quest is distributed under the **MIT License**.
+
+See [LICENSE](LICENSE) for the complete terms.
+
+Copyright (c) 2026 Muhammad Abdallah.
