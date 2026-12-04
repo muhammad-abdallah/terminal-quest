@@ -3,9 +3,12 @@ package fr.emse.terminalquest;
 import java.io.IOException;
 import java.util.Locale;
 import java.util.Random;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /** Game rules independent from terminal input/output, so they are testable. */
 public final class GameEngine {
+    private static final Logger LOG = LoggerFactory.getLogger(GameEngine.class);
     private final Random random;
     private final SaveRepository saves;
     private GameState state = new GameState();
@@ -30,8 +33,13 @@ public final class GameEngine {
             case "new" -> newGame();
             case "version" -> "Terminal Quest v" + VersionInfo.version();
             case "quit", "exit" -> "Goodbye!";
-            default -> "Unknown command. Type 'help' to see available commands.";
+            default -> unknownCommand(command);
         };
+    }
+
+    private String unknownCommand(String command) {
+        LOG.warn("Unknown command received: '{}'", command);
+        return "Unknown command. Type 'help' to see available commands.";
     }
 
     public static String help() {
@@ -65,6 +73,8 @@ public final class GameEngine {
         }
         Monster monster = EncounterFactory.create(state.getRoomsCleared(), random);
         state.setMonster(monster);
+        LOG.debug("Encounter generated: room={}, enemy={}, health={}",
+                state.getRoomsCleared() + 1, monster.getName(), monster.getHealth());
         return "You encounter " + monster.getName() + " (HP " + monster.getHealth()
                 + "). Type 'attack' to fight, or 'heal' to use a potion.";
     }
@@ -79,7 +89,10 @@ public final class GameEngine {
         }
 
         int damage = 8 + random.nextInt(7);
-        enemy.setHealth(enemy.getHealth() - damage);
+        int previousHealth = enemy.getHealth();
+        enemy.setHealth(previousHealth - damage);
+        LOG.trace("Player attack: enemy={}, healthBefore={}, damage={}, healthAfter={}",
+                enemy.getName(), previousHealth, damage, enemy.getHealth());
         String result = "You hit " + enemy.getName() + " for " + damage + " damage.";
         if (enemy.getHealth() <= 0) {
             state.setGold(state.getGold() + enemy.getGoldReward());
@@ -91,6 +104,8 @@ public final class GameEngine {
             }
             if (enemy.isBoss()) {
                 state.setWon(true);
+                LOG.info("Game won: roomsCleared={}, gold={}",
+                        state.getRoomsCleared(), state.getGold());
                 result += "\nVICTORY! You defeated the Ancient Dragon!";
             } else {
                 result += "\nType 'explore' to enter the next room.";
@@ -133,14 +148,18 @@ public final class GameEngine {
 
     private String newGame() {
         state = new GameState();
+        LOG.info("New game started with full player health");
         return "New adventure started. " + status();
     }
 
     private String save() {
         try {
             saves.save(state);
+            LOG.info("Game saved: roomsCleared={}, gold={}",
+                    state.getRoomsCleared(), state.getGold());
             return "Game saved successfully.";
         } catch (IOException e) {
+            LOG.error("Failed to save game", e);
             return "Could not save game: " + e.getMessage();
         }
     }
@@ -148,8 +167,11 @@ public final class GameEngine {
     private String load() {
         try {
             state = saves.load();
+            LOG.info("Game loaded: roomsCleared={}, gold={}",
+                    state.getRoomsCleared(), state.getGold());
             return "Game loaded successfully.\n" + status();
         } catch (IOException e) {
+            LOG.error("Failed to load game", e);
             return "Could not load game: " + e.getMessage();
         }
     }

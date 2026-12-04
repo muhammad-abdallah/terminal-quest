@@ -144,3 +144,24 @@ If a violation is detected, the hook exits unsuccessfully and blocks the commit.
 Verification: a temporary Java file containing a tab character triggered
 the FileTabCharacter rule and Git rejected the commit with exit code 1.
 After removing the violation, a valid commit can proceed.
+
+## Application logging
+
+Terminal Quest uses SLF4J with Logback for structured diagnostic logging.
+The logging configuration is in src/main/resources/logback.xml.
+The implementation is in GameEngine.java.
+
+The default logging level is INFO. To enable detailed logging, run:
+
+    TQ_LOG_LEVEL=TRACE java -jar target/terminal-quest-1.0.0.jar
+
+Logging levels correspond to real game events:
+
+- TRACE: combat damage calculations and enemy health changes.
+- DEBUG: generated enemies and encounter details.
+- INFO: starting a game, winning, and successful save/load operations.
+- WARN: unknown commands entered by the player.
+- ERROR: failed save/load operations, including their exceptions.
+
+Logs go to standard error, keeping diagnostics separate from game output.
+All five levels were verified by running the executable JAR with TRACE enabled.
