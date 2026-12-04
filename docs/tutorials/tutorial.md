@@ -41,7 +41,7 @@ runs the tests, and produces an executable JAR.
 
 Run:
 
-    TERMINAL_QUEST_SAVE="$HOME/.terminal-quest/tutorial-save.json" java -jar target/terminal-quest-1.0.0.jar
+    TERMINAL_QUEST_SAVE="$HOME/.terminal-quest/tutorial-save.json" java -jar target/terminal-quest-1.1.0.jar
 
 You should see the Terminal Quest welcome message and a list
 of commands.
@@ -236,7 +236,7 @@ Try experimenting with the following:
 
 For detailed logs, start the application using:
 
-    TQ_LOG_LEVEL=TRACE java -jar target/terminal-quest-1.0.0.jar
+    TQ_LOG_LEVEL=TRACE java -jar target/terminal-quest-1.1.0.jar
 
 Watch how the game records encounters and combat calculations.
 

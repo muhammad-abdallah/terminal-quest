@@ -38,11 +38,11 @@ Build and verify the project:
 
 Launch the game:
 
-    java -jar target/terminal-quest-1.0.0.jar
+    java -jar target/terminal-quest-1.1.0.jar
 
 Display the application version:
 
-    java -jar target/terminal-quest-1.0.0.jar --version
+    java -jar target/terminal-quest-1.1.0.jar --version
 
 The packaged JAR contains the application's required runtime libraries.
 
@@ -79,7 +79,7 @@ The default save location is:
 
 Override it using the `TERMINAL_QUEST_SAVE` environment variable:
 
-    TERMINAL_QUEST_SAVE=./save.json java -jar target/terminal-quest-1.0.0.jar
+    TERMINAL_QUEST_SAVE=./save.json java -jar target/terminal-quest-1.1.0.jar
 
 Save files use JSON serialization through Jackson Databind. The application validates loaded game data and rejects malformed or invalid saves.
 
@@ -170,7 +170,7 @@ The default logging level is INFO.
 
 Enable detailed logging with:
 
-    TQ_LOG_LEVEL=TRACE java -jar target/terminal-quest-1.0.0.jar
+    TQ_LOG_LEVEL=TRACE java -jar target/terminal-quest-1.1.0.jar
 
 Logs are written to standard error, keeping them separate from normal game output.
 

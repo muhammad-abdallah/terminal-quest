@@ -6,7 +6,7 @@
 
     <groupId>fr.emse.tfsd</groupId>
     <artifactId>terminal-quest</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <packaging>jar</packaging>
     <name>Terminal Quest</name>
     <description>A Java terminal dungeon adventure packaged with Apache Maven.</description>
@@ -42,7 +42,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>
-        <project.build.outputTimestamp>2026-11-12T00:00:00Z</project.build.outputTimestamp>
+        <project.build.outputTimestamp>2026-12-04T10:57:33Z</project.build.outputTimestamp>
         <jackson.version>2.22.4</jackson.version>
         <junit.version>5.12.2</junit.version>
     </properties>
