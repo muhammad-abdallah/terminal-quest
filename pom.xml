@@ -12,6 +12,33 @@
     <description>A Java terminal dungeon adventure packaged with Apache Maven.</description>
     <inceptionYear>2026</inceptionYear>
 
+    <!-- Public project information used by Maven and release tooling. -->
+    <url>https://github.com/muhammad-abdallah/terminal-quest</url>
+
+    <!-- License terms for redistribution of the project. -->
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/license/mit</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <!-- Repository coordinates for developers and release tooling. -->
+    <scm>
+        <connection>scm:git:https://github.com/muhammad-abdallah/terminal-quest.git</connection>
+        <developerConnection>scm:git:git@github.com:muhammad-abdallah/terminal-quest.git</developerConnection>
+        <url>https://github.com/muhammad-abdallah/terminal-quest</url>
+    </scm>
+
+    <!-- Project maintainer. -->
+    <developers>
+        <developer>
+            <id>muhammad-abdallah</id>
+            <name>Muhammad Abdallah</name>
+        </developer>
+    </developers>
+
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>

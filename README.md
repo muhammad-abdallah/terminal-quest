@@ -185,3 +185,8 @@ GameRulesTest adds deterministic tests for enemy rewards, dragon victory,
 player defeat, healing restrictions, and resetting game progress.
 
 All 10 tests pass, with zero Checkstyle violations.
+
+## License
+
+Terminal Quest is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for the full terms.
