@@ -46,6 +46,10 @@ Display the application version:
 
 The packaged JAR contains the application's required runtime libraries.
 
+## Beginner tutorial
+
+Follow the [step-by-step tutorial](docs/tutorials/tutorial.md) to build Terminal Quest, play your first adventure, and save and restore progress.
+
 ## Gameplay
 
 To win, clear four regular rooms and defeat the Ancient Dragon in the fifth room.
